@@ -1,0 +1,6 @@
+# Ignore IDE folders
+.vscode/
+.idea/
+
+# Ignore log files
+*.log
