@@ -7,8 +7,12 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-if (isset($_GET['id'])) {
-    $project_id = $_GET['id'];
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
+    if (!isset($_POST['csrf_token']) || hash_equals($_SESSION['csrf_token'], $_POST['csrf_token']) === false) {
+        die("CSRF token validation failed.");
+    }
+
+    $project_id = $_POST['id'];
     $user_id = $_SESSION['user_id'];
     
     // Delete only if the project belongs to the logged in user
