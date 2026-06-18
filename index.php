@@ -54,6 +54,7 @@ $projects = $stmt->fetchAll();
                     <th>Description</th>
                     <th>Status</th>
                     <th>Created At</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,6 +67,9 @@ $projects = $stmt->fetchAll();
                                 <?php echo htmlspecialchars($project['status']); ?>
                             </td>
                             <td><?php echo date('Y-m-d H:i', strtotime($project['created_at'])); ?></td>
+                            <td>
+                                <a href="delete_project.php?id=<?php echo $project['id']; ?>" style="color: red; text-decoration: none;" onclick="return confirm('Are you sure you want to delete this project?');">Delete</a>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
